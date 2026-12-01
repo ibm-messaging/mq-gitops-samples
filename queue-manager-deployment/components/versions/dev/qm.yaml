@@ -7,6 +7,5 @@ spec:
     accept: true
     license: L-GWLM-M6WVZU
     use: Development
-  version: 10.0.1.0-r1
-
+  version: 10.0.1.0-r2
   
