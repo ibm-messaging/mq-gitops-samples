@@ -1,0 +1,1371 @@
+{
+  "kind": "Dashboard",
+  "metadata": {
+    "name": "mq-dashboard",
+    "project": "mq-demo"
+  },
+  "spec": {
+    "display": {
+      "name": "mq-dashboard"
+    },
+    "panels": {
+      "05681825b65f4237b0c6a09146000cde": {
+        "kind": "Panel",
+        "spec": {
+          "display": {
+            "description": "Connected Applications",
+            "name": "DMQ01"
+          },
+          "plugin": {
+            "kind": "GaugeChart",
+            "spec": {
+              "calculation": "last-number",
+              "format": {
+                "unit": "decimal"
+              },
+              "max": 5,
+              "thresholds": {
+                "defaultColor": "#31f10a",
+                "steps": []
+              }
+            }
+          },
+          "queries": [
+            {
+              "kind": "TimeSeriesQuery",
+              "spec": {
+                "plugin": {
+                  "kind": "PrometheusTimeSeriesQuery",
+                  "spec": {
+                    "query": "sum(ibmmq_queue_input_handles{qmgr=\"DQM01\",queue=\"DEV.QUEUE.1\"})",
+                    "seriesNameFormat": "Consumers"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "0d011068cfcb4649a4ae21d928dec9e3": {
+        "kind": "Panel",
+        "spec": {
+          "display": {
+            "name": "QM02"
+          },
+          "plugin": {
+            "kind": "TimeSeriesChart",
+            "spec": {
+              "visual": {
+                "areaOpacity": 0,
+                "connectNulls": true,
+                "display": "line",
+                "lineStyle": "solid",
+                "lineWidth": 1.25,
+                "pointRadius": 2.75
+              },
+              "yAxis": {
+                "format": {
+                  "shortValues": true,
+                  "unit": "decimal"
+                },
+                "label": "",
+                "min": 0,
+                "show": true
+              }
+            }
+          },
+          "queries": [
+            {
+              "kind": "TimeSeriesQuery",
+              "spec": {
+                "plugin": {
+                  "kind": "PrometheusTimeSeriesQuery",
+                  "spec": {
+                    "query": "sum(ibmmq_qmgr_persistent_message_mqput_count{qmgr=\"DQM02\"})",
+                    "seriesNameFormat": "Inbound Messages"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "10e893ea8e344d189c2b3579a46b0eca": {
+        "kind": "Panel",
+        "spec": {
+          "display": {
+            "name": "All Connections"
+          },
+          "plugin": {
+            "kind": "TimeSeriesChart",
+            "spec": {
+              "legend": {
+                "mode": "list",
+                "position": "right"
+              },
+              "visual": {
+                "areaOpacity": 0.3,
+                "connectNulls": true,
+                "display": "line",
+                "lineStyle": "solid",
+                "lineWidth": 1.25,
+                "pointRadius": 2.75,
+                "stack": "all"
+              },
+              "yAxis": {
+                "format": {
+                  "shortValues": true,
+                  "unit": "decimal"
+                },
+                "label": "",
+                "min": 0,
+                "show": true
+              }
+            }
+          },
+          "queries": [
+            {
+              "kind": "TimeSeriesQuery",
+              "spec": {
+                "plugin": {
+                  "kind": "PrometheusTimeSeriesQuery",
+                  "spec": {
+                    "query": "sum(ibmmq_queue_output_handles{qmgr=\"DQM01\",queue=\"DEV.QUEUE.1\"})",
+                    "seriesNameFormat": "DQM01"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "TimeSeriesQuery",
+              "spec": {
+                "plugin": {
+                  "kind": "PrometheusTimeSeriesQuery",
+                  "spec": {
+                    "query": "sum(ibmmq_queue_output_handles{qmgr=\"DQM02\",queue=\"DEV.QUEUE.1\"})",
+                    "seriesNameFormat": "DQM02"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "TimeSeriesQuery",
+              "spec": {
+                "plugin": {
+                  "kind": "PrometheusTimeSeriesQuery",
+                  "spec": {
+                    "query": "sum(ibmmq_queue_output_handles{qmgr=\"DQM03\",queue=\"DEV.QUEUE.1\"})",
+                    "seriesNameFormat": "DQM03"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "TimeSeriesQuery",
+              "spec": {
+                "plugin": {
+                  "kind": "PrometheusTimeSeriesQuery",
+                  "spec": {
+                    "query": "sum(ibmmq_queue_output_handles{qmgr=\"DQM04\",queue=\"DEV.QUEUE.1\"})",
+                    "seriesNameFormat": "DQM04"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "1e0ad22f23684721989d4ba8927d83a8": {
+        "kind": "Panel",
+        "spec": {
+          "display": {
+            "description": "Connected Consumers",
+            "name": "DQM01"
+          },
+          "plugin": {
+            "kind": "GaugeChart",
+            "spec": {
+              "calculation": "last-number",
+              "format": {
+                "unit": "decimal"
+              },
+              "max": 8,
+              "thresholds": {
+                "defaultColor": "#31f10a",
+                "steps": []
+              }
+            }
+          },
+          "queries": [
+            {
+              "kind": "TimeSeriesQuery",
+              "spec": {
+                "plugin": {
+                  "kind": "PrometheusTimeSeriesQuery",
+                  "spec": {
+                    "query": "sum(ibmmq_queue_input_handles{qmgr=\"DQM01\",queue=\"DEV.QUEUE.1\"})",
+                    "seriesNameFormat": "Consumers"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "218cf2ecd6944504ae48600755033960": {
+        "kind": "Panel",
+        "spec": {
+          "display": {
+            "description": "Connected Applications",
+            "name": "DMQ02"
+          },
+          "plugin": {
+            "kind": "GaugeChart",
+            "spec": {
+              "calculation": "last-number",
+              "format": {
+                "unit": "decimal"
+              },
+              "max": 5,
+              "thresholds": {
+                "defaultColor": "#31f10a",
+                "steps": []
+              }
+            }
+          },
+          "queries": [
+            {
+              "kind": "TimeSeriesQuery",
+              "spec": {
+                "plugin": {
+                  "kind": "PrometheusTimeSeriesQuery",
+                  "spec": {
+                    "query": "sum(ibmmq_queue_input_handles{qmgr=\"DQM02\",queue=\"DEV.QUEUE.1\"})",
+                    "seriesNameFormat": "Consumers"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "2231a247e5694f33b0f160731d834858": {
+        "kind": "Panel",
+        "spec": {
+          "display": {
+            "name": "DQM03"
+          },
+          "plugin": {
+            "kind": "TimeSeriesChart",
+            "spec": {
+              "visual": {
+                "areaOpacity": 0.3,
+                "connectNulls": false,
+                "display": "line",
+                "lineStyle": "solid",
+                "lineWidth": 1.25,
+                "pointRadius": 2.75,
+                "stack": "all"
+              }
+            }
+          },
+          "queries": [
+            {
+              "kind": "TimeSeriesQuery",
+              "spec": {
+                "plugin": {
+                  "kind": "PrometheusTimeSeriesQuery",
+                  "spec": {
+                    "query": "sum(ibmmq_queue_depth{queue=\"DEV.QUEUE.1\",qmgr=\"DQM03\"})",
+                    "seriesNameFormat": "Depth"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "24cf053de75a486792ce80367cabb28b": {
+        "kind": "Panel",
+        "spec": {
+          "display": {
+            "name": "DQM04"
+          },
+          "plugin": {
+            "kind": "TimeSeriesChart",
+            "spec": {
+              "visual": {
+                "areaOpacity": 0.3,
+                "connectNulls": false,
+                "display": "line",
+                "lineStyle": "solid",
+                "lineWidth": 1.25,
+                "pointRadius": 2.75,
+                "stack": "all"
+              }
+            }
+          },
+          "queries": [
+            {
+              "kind": "TimeSeriesQuery",
+              "spec": {
+                "plugin": {
+                  "kind": "PrometheusTimeSeriesQuery",
+                  "spec": {
+                    "query": "sum(ibmmq_queue_depth{queue=\"DEV.QUEUE.1\",qmgr=\"DQM04\"})",
+                    "seriesNameFormat": "Depth"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "2500712e9c1c473cb9f872606a2b8b9f": {
+        "kind": "Panel",
+        "spec": {
+          "display": {
+            "name": "QM01"
+          },
+          "plugin": {
+            "kind": "TimeSeriesChart",
+            "spec": {}
+          },
+          "queries": [
+            {
+              "kind": "TimeSeriesQuery",
+              "spec": {
+                "plugin": {
+                  "kind": "PrometheusTimeSeriesQuery",
+                  "spec": {
+                    "query": "sum(ibmmq_qmgr_persistent_message_destructive_get_count{qmgr=\"DQM01\"})",
+                    "seriesNameFormat": "Messages Out"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "29350aa6d295481aa9e9c9ddc43ef042": {
+        "kind": "Panel",
+        "spec": {
+          "display": {
+            "name": "QM03"
+          },
+          "plugin": {
+            "kind": "TimeSeriesChart",
+            "spec": {}
+          },
+          "queries": [
+            {
+              "kind": "TimeSeriesQuery",
+              "spec": {
+                "plugin": {
+                  "kind": "PrometheusTimeSeriesQuery",
+                  "spec": {
+                    "query": "sum(ibmmq_qmgr_persistent_message_destructive_get_count{qmgr=\"DQM03\"})",
+                    "seriesNameFormat": "Messages Out"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "34ab859dc26a466193c11cc176b8df64": {
+        "kind": "Panel",
+        "spec": {
+          "display": {
+            "description": "Connected Consumers",
+            "name": "DQM02"
+          },
+          "plugin": {
+            "kind": "GaugeChart",
+            "spec": {
+              "calculation": "last-number",
+              "format": {
+                "unit": "decimal"
+              },
+              "max": 8,
+              "thresholds": {
+                "defaultColor": "#31f10a",
+                "steps": []
+              }
+            }
+          },
+          "queries": [
+            {
+              "kind": "TimeSeriesQuery",
+              "spec": {
+                "plugin": {
+                  "kind": "PrometheusTimeSeriesQuery",
+                  "spec": {
+                    "query": "sum(ibmmq_queue_input_handles{qmgr=\"DQM02\",queue=\"DEV.QUEUE.1\"})",
+                    "seriesNameFormat": "Consumers"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "3ddd2626ffec43f09e2c72d9aa44688d": {
+        "kind": "Panel",
+        "spec": {
+          "display": {
+            "name": "QM04"
+          },
+          "plugin": {
+            "kind": "TimeSeriesChart",
+            "spec": {}
+          },
+          "queries": [
+            {
+              "kind": "TimeSeriesQuery",
+              "spec": {
+                "plugin": {
+                  "kind": "PrometheusTimeSeriesQuery",
+                  "spec": {
+                    "query": "sum(ibmmq_qmgr_persistent_message_destructive_get_count{qmgr=\"DQM04\"})",
+                    "seriesNameFormat": "Messages Out"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "4afd2b1dff2d48c5a18e6f4ce85cc346": {
+        "kind": "Panel",
+        "spec": {
+          "display": {
+            "description": "Connected Applications",
+            "name": "DMQ03"
+          },
+          "plugin": {
+            "kind": "GaugeChart",
+            "spec": {
+              "calculation": "last-number",
+              "format": {
+                "unit": "decimal"
+              },
+              "max": 5,
+              "thresholds": {
+                "defaultColor": "#31f10a",
+                "steps": []
+              }
+            }
+          },
+          "queries": [
+            {
+              "kind": "TimeSeriesQuery",
+              "spec": {
+                "plugin": {
+                  "kind": "PrometheusTimeSeriesQuery",
+                  "spec": {
+                    "query": "sum(ibmmq_queue_output_handles{qmgr=\"DQM03\",queue=\"DEV.QUEUE.1\"})",
+                    "seriesNameFormat": "Producers"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "511c751da777435bb4618fed9119c15c": {
+        "kind": "Panel",
+        "spec": {
+          "display": {
+            "name": "DMQ04",
+            "description": "Connected Applications"
+          },
+          "plugin": {
+            "kind": "GaugeChart",
+            "spec": {
+              "calculation": "last-number",
+              "format": {
+                "unit": "decimal"
+              },
+              "max": 5,
+              "thresholds": {
+                "defaultColor": "#31f10a",
+                "steps": []
+              }
+            }
+          },
+          "queries": [
+            {
+              "kind": "TimeSeriesQuery",
+              "spec": {
+                "plugin": {
+                  "kind": "PrometheusTimeSeriesQuery",
+                  "spec": {
+                    "query": "sum(ibmmq_queue_input_handles{qmgr=\"DQM04\",queue=\"DEV.QUEUE.1\"})",
+                    "seriesNameFormat": "Consumers"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "746f1e11f0084d1e98a11975e2c75610": {
+        "kind": "Panel",
+        "spec": {
+          "display": {
+            "description": "Connected Applications",
+            "name": "DMQ02"
+          },
+          "plugin": {
+            "kind": "GaugeChart",
+            "spec": {
+              "calculation": "last-number",
+              "format": {
+                "unit": "decimal"
+              },
+              "max": 5,
+              "thresholds": {
+                "defaultColor": "#31f10a",
+                "steps": []
+              }
+            }
+          },
+          "queries": [
+            {
+              "kind": "TimeSeriesQuery",
+              "spec": {
+                "plugin": {
+                  "kind": "PrometheusTimeSeriesQuery",
+                  "spec": {
+                    "query": "sum(ibmmq_queue_output_handles{qmgr=\"DQM02\",queue=\"DEV.QUEUE.1\"})",
+                    "seriesNameFormat": "Producers"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "7872a12db7d0463fbf963d1a2202aa28": {
+        "kind": "Panel",
+        "spec": {
+          "display": {
+            "name": "QM04"
+          },
+          "plugin": {
+            "kind": "TimeSeriesChart",
+            "spec": {
+              "visual": {
+                "areaOpacity": 0,
+                "connectNulls": true,
+                "display": "line",
+                "lineStyle": "solid",
+                "lineWidth": 1.25,
+                "pointRadius": 2.75
+              },
+              "yAxis": {
+                "format": {
+                  "shortValues": true,
+                  "unit": "decimal"
+                },
+                "label": "",
+                "min": 0,
+                "show": true
+              }
+            }
+          },
+          "queries": [
+            {
+              "kind": "TimeSeriesQuery",
+              "spec": {
+                "plugin": {
+                  "kind": "PrometheusTimeSeriesQuery",
+                  "spec": {
+                    "query": "sum(ibmmq_qmgr_persistent_message_mqput_count{qmgr=\"DQM04\"})",
+                    "seriesNameFormat": "Inbound Messages"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "78d5086a91bc4d14b55f0a296ac549d0": {
+        "kind": "Panel",
+        "spec": {
+          "display": {
+            "name": "QM01"
+          },
+          "plugin": {
+            "kind": "TimeSeriesChart",
+            "spec": {
+              "visual": {
+                "areaOpacity": 0,
+                "connectNulls": true,
+                "display": "line",
+                "lineStyle": "solid",
+                "lineWidth": 1.25,
+                "pointRadius": 2.75
+              },
+              "yAxis": {
+                "format": {
+                  "shortValues": true,
+                  "unit": "decimal"
+                },
+                "label": "",
+                "min": 0,
+                "show": true
+              }
+            }
+          },
+          "queries": [
+            {
+              "kind": "TimeSeriesQuery",
+              "spec": {
+                "plugin": {
+                  "kind": "PrometheusTimeSeriesQuery",
+                  "spec": {
+                    "query": "sum(ibmmq_qmgr_persistent_message_mqput_count{qmgr=\"DQM01\"})",
+                    "seriesNameFormat": "Inbound Messages"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "7db259c23da642469754d59981d1aef5": {
+        "kind": "Panel",
+        "spec": {
+          "display": {
+            "name": "QM03"
+          },
+          "plugin": {
+            "kind": "TimeSeriesChart",
+            "spec": {
+              "visual": {
+                "areaOpacity": 0,
+                "connectNulls": true,
+                "display": "line",
+                "lineStyle": "solid",
+                "lineWidth": 1.25,
+                "pointRadius": 2.75
+              },
+              "yAxis": {
+                "format": {
+                  "shortValues": true,
+                  "unit": "decimal"
+                },
+                "label": "",
+                "min": 0,
+                "show": true
+              }
+            }
+          },
+          "queries": [
+            {
+              "kind": "TimeSeriesQuery",
+              "spec": {
+                "plugin": {
+                  "kind": "PrometheusTimeSeriesQuery",
+                  "spec": {
+                    "query": "sum(ibmmq_qmgr_persistent_message_mqput_count{qmgr=\"DQM03\"})",
+                    "seriesNameFormat": "Inbound Messages"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "7fae061b09b248aa9bbc46a6e1f4bb2f": {
+        "kind": "Panel",
+        "spec": {
+          "display": {
+            "name": "DQM02"
+          },
+          "plugin": {
+            "kind": "TimeSeriesChart",
+            "spec": {
+              "visual": {
+                "areaOpacity": 0.3,
+                "connectNulls": false,
+                "display": "line",
+                "lineStyle": "solid",
+                "lineWidth": 1.25,
+                "pointRadius": 2.75,
+                "stack": "all"
+              }
+            }
+          },
+          "queries": [
+            {
+              "kind": "TimeSeriesQuery",
+              "spec": {
+                "plugin": {
+                  "kind": "PrometheusTimeSeriesQuery",
+                  "spec": {
+                    "query": "sum(ibmmq_queue_depth{queue=\"DEV.QUEUE.1\",qmgr=\"DQM02\"})",
+                    "seriesNameFormat": "Depth"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "9871ef148cc54afb9e493df28c0d0e99": {
+        "kind": "Panel",
+        "spec": {
+          "display": {
+            "name": "DQM01"
+          },
+          "plugin": {
+            "kind": "TimeSeriesChart",
+            "spec": {
+              "visual": {
+                "areaOpacity": 0.3,
+                "connectNulls": false,
+                "display": "line",
+                "lineStyle": "solid",
+                "lineWidth": 1.25,
+                "pointRadius": 2.75,
+                "stack": "all"
+              }
+            }
+          },
+          "queries": [
+            {
+              "kind": "TimeSeriesQuery",
+              "spec": {
+                "plugin": {
+                  "kind": "PrometheusTimeSeriesQuery",
+                  "spec": {
+                    "query": "sum(ibmmq_queue_depth{queue=\"DEV.QUEUE.1\",qmgr=\"DQM01\"})",
+                    "seriesNameFormat": "Depth"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "9e449c7669964beb920f4910b1738fea": {
+        "kind": "Panel",
+        "spec": {
+          "display": {
+            "description": "Connected Applications",
+            "name": "DMQ04"
+          },
+          "plugin": {
+            "kind": "GaugeChart",
+            "spec": {
+              "calculation": "last-number",
+              "format": {
+                "unit": "decimal"
+              },
+              "max": 5,
+              "thresholds": {
+                "defaultColor": "#31f10a",
+                "steps": []
+              }
+            }
+          },
+          "queries": [
+            {
+              "kind": "TimeSeriesQuery",
+              "spec": {
+                "plugin": {
+                  "kind": "PrometheusTimeSeriesQuery",
+                  "spec": {
+                    "query": "sum(ibmmq_queue_output_handles{qmgr=\"DQM04\",queue=\"DEV.QUEUE.1\"})",
+                    "seriesNameFormat": "Producers"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "a3fce823c06e454caab52b70639cc43a": {
+        "kind": "Panel",
+        "spec": {
+          "display": {
+            "description": "Producrs",
+            "name": "DQM02"
+          },
+          "plugin": {
+            "kind": "GaugeChart",
+            "spec": {
+              "calculation": "last-number",
+              "format": {
+                "unit": "decimal"
+              },
+              "max": 8,
+              "thresholds": {
+                "defaultColor": "#31f10a",
+                "steps": []
+              }
+            }
+          },
+          "queries": [
+            {
+              "kind": "TimeSeriesQuery",
+              "spec": {
+                "plugin": {
+                  "kind": "PrometheusTimeSeriesQuery",
+                  "spec": {
+                    "query": "sum(ibmmq_queue_output_handles{qmgr=\"DQM02\",queue=\"DEV.QUEUE.1\"})",
+                    "seriesNameFormat": "Producers"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "b73f0fe57a024b1a9e47dbc93ec34e8a": {
+        "kind": "Panel",
+        "spec": {
+          "display": {
+            "name": "QM02"
+          },
+          "plugin": {
+            "kind": "TimeSeriesChart",
+            "spec": {}
+          },
+          "queries": [
+            {
+              "kind": "TimeSeriesQuery",
+              "spec": {
+                "plugin": {
+                  "kind": "PrometheusTimeSeriesQuery",
+                  "spec": {
+                    "query": "sum(ibmmq_qmgr_persistent_message_destructive_get_count{qmgr=\"DQM02\"})",
+                    "seriesNameFormat": "Messages Out"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "c507d86fe8cb4884a1d8186e320e25b0": {
+        "kind": "Panel",
+        "spec": {
+          "display": {
+            "description": "Connected Applications",
+            "name": "DMQ01"
+          },
+          "plugin": {
+            "kind": "GaugeChart",
+            "spec": {
+              "calculation": "last-number",
+              "format": {
+                "unit": "decimal"
+              },
+              "max": 5,
+              "thresholds": {
+                "defaultColor": "#31f10a",
+                "steps": []
+              }
+            }
+          },
+          "queries": [
+            {
+              "kind": "TimeSeriesQuery",
+              "spec": {
+                "plugin": {
+                  "kind": "PrometheusTimeSeriesQuery",
+                  "spec": {
+                    "query": "sum(ibmmq_queue_output_handles{qmgr=\"DQM01\",queue=\"DEV.QUEUE.1\"})",
+                    "seriesNameFormat": "Producers"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "ced1533071c34a78aecd0c7f37c73e4a": {
+        "kind": "Panel",
+        "spec": {
+          "display": {
+            "name": "Consumers"
+          },
+          "plugin": {
+            "kind": "TimeSeriesChart",
+            "spec": {
+              "visual": {
+                "areaOpacity": 0.3,
+                "connectNulls": false,
+                "display": "line",
+                "lineStyle": "solid",
+                "lineWidth": 1.25,
+                "pointRadius": 2.75,
+                "stack": "all"
+              }
+            }
+          },
+          "queries": [
+            {
+              "kind": "TimeSeriesQuery",
+              "spec": {
+                "plugin": {
+                  "kind": "PrometheusTimeSeriesQuery",
+                  "spec": {
+                    "query": "sum(ibmmq_queue_input_handles{qmgr=\"DQM01\",queue=\"DEV.QUEUE.1\"})",
+                    "seriesNameFormat": "DQM01"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "TimeSeriesQuery",
+              "spec": {
+                "plugin": {
+                  "kind": "PrometheusTimeSeriesQuery",
+                  "spec": {
+                    "query": "sum(ibmmq_queue_input_handles{qmgr=\"DQM02\",queue=\"DEV.QUEUE.1\"})",
+                    "seriesNameFormat": "DQM02"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "TimeSeriesQuery",
+              "spec": {
+                "plugin": {
+                  "kind": "PrometheusTimeSeriesQuery",
+                  "spec": {
+                    "query": "sum(ibmmq_queue_input_handles{qmgr=\"DQM03\",queue=\"DEV.QUEUE.1\"})",
+                    "seriesNameFormat": "DQM03"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "TimeSeriesQuery",
+              "spec": {
+                "plugin": {
+                  "kind": "PrometheusTimeSeriesQuery",
+                  "spec": {
+                    "query": "sum(ibmmq_queue_input_handles{qmgr=\"DQM04\",queue=\"DEV.QUEUE.1\"})",
+                    "seriesNameFormat": "DQM04"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "e5ae51690e474eb6a3a735ee86208e83": {
+        "kind": "Panel",
+        "spec": {
+          "display": {
+            "description": "Producrs",
+            "name": "DQM01"
+          },
+          "plugin": {
+            "kind": "GaugeChart",
+            "spec": {
+              "calculation": "last-number",
+              "format": {
+                "unit": "decimal"
+              },
+              "max": 8,
+              "thresholds": {
+                "defaultColor": "#31f10a",
+                "steps": []
+              }
+            }
+          },
+          "queries": [
+            {
+              "kind": "TimeSeriesQuery",
+              "spec": {
+                "plugin": {
+                  "kind": "PrometheusTimeSeriesQuery",
+                  "spec": {
+                    "query": "sum(ibmmq_queue_output_handles{qmgr=\"DQM01\",queue=\"DEV.QUEUE.1\"})",
+                    "seriesNameFormat": "Producers"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "239bffbf5b1c4ceebb569ee95c0d9d99": {
+        "kind": "Panel",
+        "spec": {
+          "display": {
+            "name": "DMQ03",
+            "description": "Connected Applications"
+          },
+          "plugin": {
+            "kind": "GaugeChart",
+            "spec": {
+              "calculation": "last-number",
+              "format": {
+                "unit": "decimal"
+              },
+              "max": 5,
+              "thresholds": {
+                "defaultColor": "#31f10a",
+                "steps": []
+              }
+            }
+          },
+          "queries": [
+            {
+              "kind": "TimeSeriesQuery",
+              "spec": {
+                "plugin": {
+                  "kind": "PrometheusTimeSeriesQuery",
+                  "spec": {
+                    "query": "sum(ibmmq_queue_input_handles{qmgr=\"DQM03\",queue=\"DEV.QUEUE.1\"})",
+                    "seriesNameFormat": "Consumers"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "layouts": [
+      {
+        "kind": "Grid",
+        "spec": {
+          "display": {
+            "title": "Connections",
+            "collapse": {
+              "open": true
+            }
+          },
+          "items": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 4,
+              "height": 6,
+              "content": {
+                "$ref": "#/spec/panels/e5ae51690e474eb6a3a735ee86208e83"
+              }
+            },
+            {
+              "x": 4,
+              "y": 0,
+              "width": 4,
+              "height": 6,
+              "content": {
+                "$ref": "#/spec/panels/a3fce823c06e454caab52b70639cc43a"
+              }
+            },
+            {
+              "x": 8,
+              "y": 0,
+              "width": 4,
+              "height": 6,
+              "content": {
+                "$ref": "#/spec/panels/1e0ad22f23684721989d4ba8927d83a8"
+              }
+            },
+            {
+              "x": 12,
+              "y": 0,
+              "width": 4,
+              "height": 6,
+              "content": {
+                "$ref": "#/spec/panels/34ab859dc26a466193c11cc176b8df64"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "kind": "Grid",
+        "spec": {
+          "display": {
+            "title": "Scaled up Connections",
+            "collapse": {
+              "open": false
+            }
+          },
+          "items": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 4,
+              "height": 6,
+              "content": {
+                "$ref": "#/spec/panels/c507d86fe8cb4884a1d8186e320e25b0"
+              }
+            },
+            {
+              "x": 4,
+              "y": 0,
+              "width": 4,
+              "height": 6,
+              "content": {
+                "$ref": "#/spec/panels/746f1e11f0084d1e98a11975e2c75610"
+              }
+            },
+            {
+              "x": 8,
+              "y": 0,
+              "width": 4,
+              "height": 6,
+              "content": {
+                "$ref": "#/spec/panels/4afd2b1dff2d48c5a18e6f4ce85cc346"
+              }
+            },
+            {
+              "x": 12,
+              "y": 0,
+              "width": 4,
+              "height": 6,
+              "content": {
+                "$ref": "#/spec/panels/9e449c7669964beb920f4910b1738fea"
+              }
+            },
+            {
+              "x": 0,
+              "y": 6,
+              "width": 4,
+              "height": 6,
+              "content": {
+                "$ref": "#/spec/panels/05681825b65f4237b0c6a09146000cde"
+              }
+            },
+            {
+              "x": 4,
+              "y": 6,
+              "width": 4,
+              "height": 6,
+              "content": {
+                "$ref": "#/spec/panels/218cf2ecd6944504ae48600755033960"
+              }
+            },
+            {
+              "x": 8,
+              "y": 6,
+              "width": 4,
+              "height": 6,
+              "content": {
+                "$ref": "#/spec/panels/239bffbf5b1c4ceebb569ee95c0d9d99"
+              }
+            },
+            {
+              "x": 12,
+              "y": 6,
+              "width": 4,
+              "height": 6,
+              "content": {
+                "$ref": "#/spec/panels/511c751da777435bb4618fed9119c15c"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "kind": "Grid",
+        "spec": {
+          "display": {
+            "title": "Producer Connection History",
+            "collapse": {
+              "open": false
+            }
+          },
+          "items": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 19,
+              "height": 13,
+              "content": {
+                "$ref": "#/spec/panels/10e893ea8e344d189c2b3579a46b0eca"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "kind": "Grid",
+        "spec": {
+          "display": {
+            "title": "Consumer Connection History",
+            "collapse": {
+              "open": false
+            }
+          },
+          "items": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 19,
+              "height": 12,
+              "content": {
+                "$ref": "#/spec/panels/ced1533071c34a78aecd0c7f37c73e4a"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "kind": "Grid",
+        "spec": {
+          "display": {
+            "title": "Inbound Message Rate",
+            "collapse": {
+              "open": true
+            }
+          },
+          "items": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 5,
+              "height": 6,
+              "content": {
+                "$ref": "#/spec/panels/78d5086a91bc4d14b55f0a296ac549d0"
+              }
+            },
+            {
+              "x": 5,
+              "y": 0,
+              "width": 5,
+              "height": 6,
+              "content": {
+                "$ref": "#/spec/panels/0d011068cfcb4649a4ae21d928dec9e3"
+              }
+            },
+            {
+              "x": 10,
+              "y": 0,
+              "width": 5,
+              "height": 6,
+              "content": {
+                "$ref": "#/spec/panels/7db259c23da642469754d59981d1aef5"
+              }
+            },
+            {
+              "x": 15,
+              "y": 0,
+              "width": 5,
+              "height": 6,
+              "content": {
+                "$ref": "#/spec/panels/7872a12db7d0463fbf963d1a2202aa28"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "kind": "Grid",
+        "spec": {
+          "display": {
+            "title": "Queue Backlog",
+            "collapse": {
+              "open": true
+            }
+          },
+          "items": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 5,
+              "height": 6,
+              "content": {
+                "$ref": "#/spec/panels/9871ef148cc54afb9e493df28c0d0e99"
+              }
+            },
+            {
+              "x": 5,
+              "y": 0,
+              "width": 5,
+              "height": 6,
+              "content": {
+                "$ref": "#/spec/panels/7fae061b09b248aa9bbc46a6e1f4bb2f"
+              }
+            },
+            {
+              "x": 10,
+              "y": 0,
+              "width": 5,
+              "height": 6,
+              "content": {
+                "$ref": "#/spec/panels/2231a247e5694f33b0f160731d834858"
+              }
+            },
+            {
+              "x": 15,
+              "y": 0,
+              "width": 5,
+              "height": 6,
+              "content": {
+                "$ref": "#/spec/panels/24cf053de75a486792ce80367cabb28b"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "kind": "Grid",
+        "spec": {
+          "display": {
+            "title": "Outbound Message Rate",
+            "collapse": {
+              "open": true
+            }
+          },
+          "items": [
+            {
+              "x": 0,
+              "y": 0,
+              "width": 5,
+              "height": 6,
+              "content": {
+                "$ref": "#/spec/panels/2500712e9c1c473cb9f872606a2b8b9f"
+              }
+            },
+            {
+              "x": 5,
+              "y": 0,
+              "width": 5,
+              "height": 6,
+              "content": {
+                "$ref": "#/spec/panels/b73f0fe57a024b1a9e47dbc93ec34e8a"
+              }
+            },
+            {
+              "x": 10,
+              "y": 0,
+              "width": 5,
+              "height": 6,
+              "content": {
+                "$ref": "#/spec/panels/29350aa6d295481aa9e9c9ddc43ef042"
+              }
+            },
+            {
+              "x": 15,
+              "y": 0,
+              "width": 5,
+              "height": 6,
+              "content": {
+                "$ref": "#/spec/panels/3ddd2626ffec43f09e2c72d9aa44688d"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "variables": [],
+    "duration": "1h",
+    "refreshInterval": "10s",
+    "datasources": {},
+    "links": []
+  }
+}
