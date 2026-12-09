@@ -6,7 +6,7 @@ metadata:
   name: mq-prometheus-metrics-mon
 spec:
   endpoints:
-  - interval: 15s
+  - interval: 5s
     port: metrics
     scheme: http
   selector:
